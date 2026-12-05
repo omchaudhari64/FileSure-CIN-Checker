@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileSure - CIN & LLPIN Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">FileSure</div>
+        <div class="nav-label">CIN & LLPIN Checker</div>
+    </nav>
+
+    <!-- Main Section -->
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="tag">COMPANY IDENTIFICATION VALIDATOR</span>
+            <h1>Verify CIN & LLPIN Numbers</h1>
+            <p>
+                Validate multiple Corporate Identification Numbers (CIN)
+                and Limited Liability Partnership Identification Numbers (LLPIN)
+                in seconds.
+            </p>
+        </section>
+
+        <!-- Checker Card -->
+        <section class="checker-card">
+
+            <div class="section-heading">
+                <h2>Enter Identification Numbers</h2>
+                <p>Enter one CIN or LLPIN per line.</p>
+            </div>
+
+            <label for="cinInput">CIN / LLPIN Numbers</label>
+
+            <textarea
+                id="cinInput"
+                placeholder="Example:
+L17110MH1973PLC019786
+U72200KA2015PTC082236
+AAA-1234"
+                rows="7"
+            ></textarea>
+
+            <div class="input-info">
+                <span id="inputCount">0 entries</span>
+                <span>Maximum 500 entries per batch</span>
+            </div>
+
+            <!-- Input Feedback -->
+            <div
+                id="inputFeedback"
+                class="input-feedback"
+                role="alert"
+                aria-live="polite"
+                hidden
+            ></div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button id="validateBtn" class="primary-btn">
+                    Validate Numbers
+                </button>
+
+                <button id="sampleBtn" class="secondary-btn">
+                    Try Sample
+                </button>
+
+                <button id="clearBtn" class="clear-btn">
+                    Clear
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+
+            <!-- Results Heading -->
+            <div class="results-heading">
+                <div>
+                    <h2>Validation Results</h2>
+                    <p id="resultMessage">
+                        Your validation results will appear here.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div id="summaryCards" class="summary-cards" hidden>
+
+                <div class="summary-card">
+                    <span>Valid</span>
+                    <strong id="validCount">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Invalid</span>
+                    <strong id="invalidCount">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Duplicates</span>
+                    <strong id="duplicateCount">0</strong>
+                </div>
+
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <h3>No results yet</h3>
+                <p>
+                    Enter your CIN or LLPIN numbers above
+                    and click Validate Numbers.
+                </p>
+            </div>
+
+            <!-- Results Table -->
+            <div class="table-wrapper" id="tableWrapper" hidden>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Number</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Company / LLP Details</th>
+                            <th>State</th>
+                            <th>Year</th>
+                            <th>Company Type</th>
+                            <th>Error</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsBody">
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 FileSure. CIN & LLPIN Format Checker.</p>
+        <p>Format validation only. Not an official MCA verification service.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
